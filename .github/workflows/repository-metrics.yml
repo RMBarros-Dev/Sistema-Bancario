@@ -1,10 +1,8 @@
 name: Repository engineering metrics
 
 on:
-  push:
-    branches: [main, master]
   schedule:
-    - cron: "17 4 * * *"
+    - cron: "17 4 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -32,7 +30,6 @@ jobs:
           import json
           import os
           import urllib.request
-          from datetime import datetime, timezone
           from pathlib import Path
 
           repository = os.environ["REPOSITORY"]
@@ -68,9 +65,8 @@ jobs:
           metrics_dir.mkdir(parents=True, exist_ok=True)
           (metrics_dir / "repository-languages.svg").write_text(svg, encoding="utf-8")
 
-          updated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-          en = "### Language distribution (GitHub Linguist)\n\n![Repository language distribution](assets/metrics/repository-languages.svg)\n\n| Language | Source bytes | Share |\n|---|---:|---:|\n" + "\n".join(rows) + f"\n\n_Total measured source bytes: {total:,}. Refreshed: {updated}._\n"
-          pt = "### Distribuição de linguagens (GitHub Linguist)\n\n![Distribuição de linguagens do repositório](assets/metrics/repository-languages.svg)\n\n| Linguagem | Bytes de código | Participação |\n|---|---:|---:|\n" + "\n".join(rows) + f"\n\n_Total de bytes de código contabilizados: {total:,}. Atualizado em: {updated}._\n"
+          en = "### Language distribution (GitHub Linguist)\n\n![Repository language distribution](assets/metrics/repository-languages.svg)\n\n| Language | Source bytes | Share |\n|---|---:|---:|\n" + "\n".join(rows) + f"\n\n_Total measured source bytes: {total:,}._\n"
+          pt = "### Distribuição de linguagens (GitHub Linguist)\n\n![Distribuição de linguagens do repositório](assets/metrics/repository-languages.svg)\n\n| Linguagem | Bytes de código | Participação |\n|---|---:|---:|\n" + "\n".join(rows) + f"\n\n_Total de bytes de código contabilizados: {total:,}._\n"
           start, end = "<!-- REPOSITORY_METRICS_START -->", "<!-- REPOSITORY_METRICS_END -->"
           for filename, generated in (("README.md", en), ("README.pt-BR.md", pt)):
               path = Path(filename)
