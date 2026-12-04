@@ -13,4 +13,15 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - run: dotnet restore
-      - run: dotnet list package --vulnerable --include-transitive --format json
+      - name: Enforce NuGet audit
+        run: |
+          dotnet list package --vulnerable --include-transitive --format json > nuget-audit.json
+          cat nuget-audit.json
+          python - <<'PY'
+          import json
+          d = json.load(open('nuget-audit.json'))
+          assert len(d['projects']) == 2, 'Unexpected project coverage'
+          assert not any(p.get('level') == 'error' for p in d.get('problems', []))
+          assert not any(p.get('vulnerabilities') for project in d['projects'] for f in project.get('frameworks', []) for k in ('topLevelPackages', 'transitivePackages') for p in f.get(k, []))
+          print('NuGet dependency gate passed.')
+          PY
