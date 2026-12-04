@@ -90,7 +90,8 @@ jobs:
           if test -f README.pt-BR.md; then git add -- README.pt-BR.md; fi
           if git diff --cached --quiet; then echo "Metrics already current."; exit 0; fi
           test -n "$GH_TOKEN" || { echo "Configure METRICS_PR_TOKEN before publishing metrics PRs."; exit 1; }
-          if gh pr list --base "$BASE_BRANCH" --state open --json headRefName --jq '.[].headRefName' | grep -q '^chore/metrics-refresh-'; then
+          open_heads=$(gh pr list --base "$BASE_BRANCH" --state open --json headRefName --jq '.[].headRefName')
+          if printf '%s\n' "$open_heads" | grep -q '^chore/metrics-refresh-'; then
             echo "Existing metrics PR awaiting review."; exit 0
           fi
           branch="chore/metrics-refresh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
