@@ -13,3 +13,6 @@ Required contexts:
 - Analyze csharp
 - Dependency security audit
 - Metrics runtime and publishing validation
+
+## Smoke test
+Run dotnet test; verify account operations using temporary JSON data. Back up existing data before deployment.
