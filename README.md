@@ -167,6 +167,8 @@ Relevant principles include separation of responsibilities, persistence abstract
 
 See [LICENSE.txt](LICENSE.txt) for the repository license and applicable terms.
 
+Project participation: [contribution guide](CONTRIBUTING.md) · [code of conduct](CODE_OF_CONDUCT.md) · [security policy](SECURITY.md).
+
 
 ## Engineering Metrics
 
