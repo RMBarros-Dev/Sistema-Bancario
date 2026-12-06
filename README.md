@@ -185,7 +185,7 @@ See [LICENSE.txt](LICENSE.txt) for the repository license and applicable terms.
 | C# | 28,507 | 98.56% |
 | PowerShell | 416 | 1.44% |
 
-_Total measured source bytes: 28,923. Refreshed: 2026-12-05 13:22 UTC._
+_Total measured source bytes: 28,923. Refreshed: 2026-12-06 13:31 UTC._
 
 <!-- REPOSITORY_METRICS_END -->
 
