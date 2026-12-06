@@ -16,3 +16,10 @@ Required contexts:
 
 ## Smoke test
 Run dotnet test; verify account operations using temporary JSON data. Back up existing data before deployment.
+
+## Metrics publishing and recovery
+Language metrics sort by descending byte count, with language name as the tie-breaker. Changes are staged only for the bilingual README and generated SVG. The publisher derives a candidate branch from the checked-out base commit and generated tree, leaving the default branch untouched.
+
+When `gh pr create` fails, the workflow checks for an open PR for that exact head. If the PR cannot be verified, the candidate branch is kept and the run fails visibly. Rerun against the same base and generated contents to reuse its verified commit; do not force-push or delete the candidate based only on a failed lookup. If the base or output changed, inspect the old candidate and the Actions evidence before any cleanup. Review the final PR manually.
+
+Validate failure recovery with `python -m unittest discover -s tests -p 'test_metrics_publish.py' -v`. This uses a local bare Git remote and a simulated GitHub CLI; it does not test or require live GitHub App credentials.
