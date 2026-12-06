@@ -166,6 +166,8 @@ A aplicação é uma simulação local, sem integração bancária, autorizaçã
 
 Consulte [LICENSE.txt](LICENSE.txt) para os termos da licença.
 
+Participação no projeto: [guia de contribuição](CONTRIBUTING.md) · [código de conduta](CODE_OF_CONDUCT.md) · [política de segurança](SECURITY.md).
+
 
 ## Métricas de Engenharia
 
