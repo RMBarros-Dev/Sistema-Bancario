@@ -41,6 +41,8 @@ A .NET console application organized into domain models, services, repository in
 
 The project simulates selected banking-domain concepts to practice C#/.NET, object-oriented design, business rules, persistence abstractions and automated tests. It is not a real banking product or financial service.
 
+**Local demo:** This is a terminal application. Follow [Restore and Run](#08--restore-and-run) to try it locally. The banner and logo are brand assets, not screenshots of the running app. The repository does not document a hosted web demo.
+
 ## 03 · Functional Areas
 
 Documented capabilities include:

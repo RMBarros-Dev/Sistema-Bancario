@@ -41,6 +41,8 @@ Aplicação de console em C#/.NET organizada em modelos de domínio, serviços, 
 
 O projeto simula conceitos selecionados do domínio bancário para praticar orientação a objetos, regras de negócio, abstrações de persistência e testes automatizados. Não é um produto bancário nem um serviço financeiro real.
 
+**Demonstração local:** Esta é uma aplicação de terminal. Siga [Restaurar e executar](#08--restaurar-e-executar) para experimentá-la localmente. O banner e o logotipo são peças da identidade visual, não capturas da aplicação em execução. O repositório não documenta uma demonstração web hospedada.
+
 ## 03 · Funcionalidades documentadas
 
 - Operações de crédito e débito.
